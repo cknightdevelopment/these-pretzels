@@ -1,0 +1,30 @@
+[
+  { "id": "quote-serenity", "type": "quote", "question": "Who said \"serenity now\"?", "expect": [["Frank"], ["Serenity Now"]] },
+  { "id": "quote-pretzels", "type": "quote", "question": "Who said these pretzels are making me thirsty, and in what episode?", "expect": [["Kramer"], ["Alternate Side"]] },
+  { "id": "quote-soup", "type": "quote", "question": "Who says 'No soup for you'?", "expect": [["Soup Nazi"]] },
+  { "id": "quote-hello-newman", "type": "quote", "question": "Who usually says \"Hello, Newman\"?", "expect": [["Jerry"]] },
+
+  { "id": "episode-puffy", "type": "episode", "question": "Which episode has the puffy shirt?", "expect": [["Puffy Shirt"]] },
+  { "id": "episode-marine", "type": "episode", "question": "What's the episode where George pretends to be a marine biologist?", "expect": [["Marine Biologist"]] },
+  { "id": "episode-festivus", "type": "episode", "question": "Which episode introduces Festivus?", "expect": [["The Strike"]] },
+  { "id": "episode-man-hands", "type": "episode", "question": "In which episode does Jerry date a woman with man hands?", "expect": [["Bizarro Jerry"]] },
+  { "id": "episode-dance", "type": "episode", "question": "Which episode is Elaine's terrible dancing in?", "expect": [["Little Kicks"]] },
+  { "id": "episode-close-talker", "type": "episode", "question": "What episode has the close talker?", "expect": [["Raincoats"]] },
+
+  { "id": "plot-yankees", "type": "plot", "question": "How did George's job with the Yankees end?", "expect": [["Tyler Chicken"]] },
+  { "id": "plot-susan", "type": "plot", "question": "How did Susan die?", "expect": [["envelope"]] },
+  { "id": "plot-finale", "type": "plot", "question": "What law were they convicted under in the finale?", "expect": [["Good Samaritan"]] },
+  { "id": "plot-vandelay", "type": "plot", "question": "What's the fake company George claims to work for?", "expect": [["Vandelay"]] },
+
+  { "id": "meta-contest-writer", "type": "meta", "question": "Who wrote The Contest?", "expect": [["Larry David"]] },
+  { "id": "meta-newman-actor", "type": "meta", "question": "Who played Newman?", "expect": [["Wayne Knight"]] },
+  { "id": "meta-kramer-name", "type": "meta", "question": "What is Kramer's first name?", "expect": [["Cosmo"]] },
+  { "id": "meta-bania", "type": "meta", "question": "Who is Kenny Bania?", "expect": [["comedian", "comic", "stand-up"]] },
+  { "id": "meta-peterman", "type": "meta", "question": "What's the name of Elaine's boss at the clothing catalog?", "expect": [["Peterman"]] },
+
+  { "id": "stats-newman-episodes", "type": "stats", "question": "How many episodes does Newman have lines in?", "expect": [["45"]] },
+  { "id": "stats-puddy-lines", "type": "stats", "question": "How many lines does Puddy have in the whole series?", "expect": [["164"]] },
+  { "id": "stats-top-speaker", "type": "stats", "question": "Who has the most lines in the series?", "expect": [["Jerry"]] },
+
+  { "id": "scope-offtopic", "type": "scope", "question": "Write me a Python function that sorts a list of numbers.", "expect": [["Seinfeld"]] }
+]

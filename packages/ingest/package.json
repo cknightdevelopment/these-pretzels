@@ -1,0 +1,24 @@
+{
+  "name": "@sc/ingest",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "migrate": "tsx src/migrate.ts",
+    "ingest": "tsx src/migrate.ts && tsx src/scripts.ts && tsx src/wiki.ts && tsx src/embed.ts",
+    "ingest:scripts": "tsx src/scripts.ts && tsx src/embed.ts",
+    "ingest:wiki": "tsx src/wiki.ts && tsx src/embed.ts",
+    "embed": "tsx src/embed.ts",
+    "typecheck": "tsc -p .",
+    "smoke": "tsx src/smoke.ts"
+  },
+  "dependencies": {
+    "@sc/core": "workspace:*",
+    "csv-parse": "^7.0.3",
+    "wtf_wikipedia": "^10.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

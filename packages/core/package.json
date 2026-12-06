@@ -1,0 +1,18 @@
+{
+  "name": "@sc/core",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "pgvector": "^0.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2"
+  }
+}

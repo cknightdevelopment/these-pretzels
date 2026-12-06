@@ -1,0 +1,19 @@
+{
+  "name": "seinfeld-chat",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.12.1",
+  "scripts": {
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @sc/ingest migrate",
+    "ingest": "pnpm --filter @sc/ingest ingest",
+    "ingest:scripts": "pnpm --filter @sc/ingest ingest:scripts",
+    "ingest:wiki": "pnpm --filter @sc/ingest ingest:wiki",
+    "dev": "pnpm --parallel --filter @sc/api --filter @sc/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "eval": "pnpm --filter @sc/api eval",
+    "ask": "pnpm --filter @sc/api ask"
+  }
+}
