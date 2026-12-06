@@ -66,6 +66,7 @@ pnpm --filter @sc/ingest smoke   # exercise every search function, no AI, no cos
 pnpm ingest:wiki                 # reload just the wiki (cached in data/raw/wiki.json; delete to refetch)
 pnpm eval                        # run evals/questions.json against the model (costs money)
 pnpm eval --filter stats         # just one category
+pnpm eval:story                  # story questions graded against transcripts by an Opus judge (~$4)
 pnpm typecheck
 ```
 
@@ -76,7 +77,7 @@ pnpm typecheck
 | `DATABASE_URL` | local docker | |
 | `ANTHROPIC_API_KEY` | | Or `ant auth login` locally |
 | `CLAUDE_MODEL` | `claude-opus-5-5` | `claude-sonnet-5-5` / `claude-haiku-5-5` are cheaper |
-| `CLAUDE_EFFORT` | `medium` | `low` is cheaper and faster |
+| `CLAUDE_EFFORT` | `high` | `medium` is a little cheaper; `high` made fewer factual mistakes in `pnpm eval:story` |
 | `DAILY_BUDGET_USD` | `5` | API refuses questions for the rest of the UTC day once estimated spend passes this |
 | `RATE_LIMIT_PER_MINUTE` | `10` | Per IP, in memory (one instance) |
 | `TURNSTILE_SECRET_KEY` / `VITE_TURNSTILE_SITE_KEY` | empty | Cloudflare Turnstile bot check; off when empty |
@@ -87,7 +88,7 @@ Per-request caps: 8,000 output tokens per model turn, 8 tool rounds, 12 turns of
 
 ## Cost
 
-A typical question is about 6k input and 600 output tokens across one to three model calls. Estimates per question: Opus 5.5 ~$0.03, Sonnet 5.5 ~$0.015, Haiku 5.5 ~$0.001. Use `pnpm ask` to see the real cost of a question, and run `pnpm eval` with each model before deciding.
+A question takes one to three model calls. Measured per story question: Opus 5.5 ~$0.05, Sonnet 5.5 ~$0.02, Haiku 5.5 ~$0.002. Sonnet made about twice as many factual mistakes as Opus in `pnpm eval:story`; Haiku invented details. Use `pnpm ask` to see the real cost of a question, and run `pnpm eval` with each model before deciding.
 
 Also set a monthly spend limit in the Claude Console as a backstop to `DAILY_BUDGET_USD`.
 

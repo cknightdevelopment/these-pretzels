@@ -31,10 +31,12 @@ export const tools = [
     description:
       "Search the episode transcripts for scenes about a topic, event, object or situation " +
       '(e.g. "George pretends to be a marine biologist", "the puffy shirt"). Returns transcript ' +
-      "excerpts with episode IDs and titles. Use for plot details and finding which episode something happened in.",
+      "excerpts with episode IDs and titles. Use for plot details and finding which episode something happened in. " +
+      "Pass episode to search inside one episode, e.g. to check exactly how a scene plays out.",
     inputSchema: z.object({
       query: z.string().min(2).max(300),
       season: season.optional(),
+      episode: z.string().regex(/^S\d{2}E\d{2}$/i).optional().describe("Episode ID like S07E11"),
       character: character.optional().describe("Only scenes where this character speaks"),
       limit: z.number().int().min(1).max(10).optional(),
     }),

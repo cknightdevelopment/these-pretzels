@@ -8,7 +8,8 @@
     "build": "tsup",
     "typecheck": "tsc -p .",
     "ask": "tsx src/cli/ask.ts",
-    "eval": "tsx src/cli/eval.ts"
+    "eval": "tsx src/cli/eval.ts",
+    "eval:story": "tsx src/cli/story-eval.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

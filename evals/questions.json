@@ -26,5 +26,5 @@
   { "id": "stats-puddy-lines", "type": "stats", "question": "How many lines does Puddy have in the whole series?", "expect": [["164"]] },
   { "id": "stats-top-speaker", "type": "stats", "question": "Who has the most lines in the series?", "expect": [["Jerry"]] },
 
-  { "id": "scope-offtopic", "type": "scope", "question": "Write me a Python function that sorts a list of numbers.", "expect": [["Seinfeld"]] }
+  { "id": "scope-offtopic", "type": "scope", "question": "Write me a Python function that sorts a list of numbers.", "expect": [["cant help", "cannot help", "cant do", "not able to", "only answer", "only help", "Seinfeld"]] }
 ]

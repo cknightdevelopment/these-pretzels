@@ -3,7 +3,7 @@ import { env, envNumber } from "@sc/core";
 export const config = {
   port: envNumber("PORT", 8787),
   model: env("CLAUDE_MODEL", "claude-opus-5-5"),
-  effort: env("CLAUDE_EFFORT", "medium") as "low" | "medium" | "high",
+  effort: env("CLAUDE_EFFORT", "high") as "low" | "medium" | "high",
   // Per model turn (thinking + answer). Keeps a single answer's cost bounded.
   maxTokens: envNumber("CLAUDE_MAX_TOKENS", 8000),
   // Max tool-call rounds per question.

@@ -14,6 +14,7 @@
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "eval": "pnpm --filter @sc/api eval",
-    "ask": "pnpm --filter @sc/api ask"
+    "ask": "pnpm --filter @sc/api ask",
+    "eval:story": "pnpm --filter @sc/api eval:story"
   }
 }

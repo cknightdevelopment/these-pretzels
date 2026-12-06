@@ -26,6 +26,8 @@ export interface SceneHit extends EpisodeRef {
 export async function searchScenes(opts: {
   query: string;
   season?: number;
+  /** Episode ID like S07E11: search inside one episode. */
+  episode?: string;
   character?: string;
   limit?: number;
 }): Promise<SceneHit[]> {
@@ -43,6 +45,7 @@ export async function searchScenes(opts: {
     `WITH filtered AS (
        SELECT s.* FROM scenes s JOIN episodes e ON e.id = s.episode_id
        WHERE ($3::int IS NULL OR e.season = $3)
+         AND ($6::text IS NULL OR e.seid = upper($6))
          AND ($4::text IS NULL OR EXISTS (
            SELECT 1 FROM lines l WHERE l.scene_id = s.id AND $4 = ANY (l.speakers)))
      ),
@@ -62,7 +65,7 @@ export async function searchScenes(opts: {
      SELECT s.id AS scene_id, s.setting, s.text, e.seid, e.title, e.season, f.score::float AS score
      FROM fused f JOIN scenes s ON s.id = f.id JOIN episodes e ON e.id = s.episode_id
      ORDER BY f.score DESC LIMIT $5`,
-    [toVectorSql(vector), opts.query, opts.season ?? null, character, opts.limit ?? 6],
+    [toVectorSql(vector), opts.query, opts.season ?? null, character, opts.limit ?? 6, opts.episode ?? null],
   );
   return rows.map((r) => ({
     sceneId: r.scene_id,

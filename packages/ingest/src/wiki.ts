@@ -127,12 +127,15 @@ interface Doc {
   text: string;
 }
 
+const PLOT_SECTION = /plot|synopsis|summary|story/i;
+const MAX_SUMMARY_CHARS = 16_000;
+
 function pageToDocs(page: WikiPage): { docs: Doc[]; summary: string | null } {
   const url = WIKI_BASE + encodeURIComponent(page.title.replace(/ /g, "_"));
   const kind = kindOf(page.categories);
   const doc = wtf(page.wikitext);
   const docs: Doc[] = [];
-  let summary: string | null = null;
+  const plot: string[] = [];
 
   const info = infoboxText(page.wikitext);
   if (info) docs.push({ pageTitle: page.title, section: "Infobox", chunk: 0, url, kind, text: info });
@@ -148,10 +151,13 @@ function pageToDocs(page: WikiPage): { docs: Doc[]; summary: string | null } {
     if (text.length < 40) continue;
     const name = trail.join(" > ");
     chunk(text).forEach((t, i) => docs.push({ pageTitle: page.title, section: name, chunk: i, url, kind, text: t }));
-    if (kind === "episode" && !summary && /plot|synopsis|summary|story/i.test(title)) summary = text;
+    // Whole plot, including subsections like "Plot > Act 1", so the ending isn't lost.
+    if (kind === "episode" && PLOT_SECTION.test(trail[0] ?? "")) plot.push(trail.length > 1 ? `${title}\n${text}` : text);
   }
+  let summary = plot.join("\n\n") || null;
   if (kind === "episode" && !summary) summary = docs.find((d) => d.section === "Introduction")?.text ?? null;
-  return { docs, summary: summary ? summary.slice(0, 2500) : null };
+  // Safety cap only: the longest plot section is about 6k characters.
+  return { docs, summary: summary ? summary.slice(0, MAX_SUMMARY_CHARS) : null };
 }
 
 // Title key that survives the differences between the transcript dataset and the

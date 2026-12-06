@@ -1,0 +1,16 @@
+[
+  { "id": "parking-garage", "question": "What happens in The Parking Garage?", "episodes": ["S03E06"] },
+  { "id": "pendant", "question": "Why did Elaine lose her job at Pendant Publishing?", "episodes": ["S05E22"] },
+  { "id": "junior-mint", "question": "How does Jerry try to figure out his girlfriend's name in The Junior Mint?", "episodes": ["S04E20"] },
+  { "id": "rye", "question": "Why does George need a marble rye?", "episodes": ["S07E11"] },
+  { "id": "moviefone", "question": "How did Kramer end up pretending to be Moviefone?", "episodes": ["S07E08"] },
+  { "id": "no-soup", "question": "Why did Jerry get no soup from the Soup Nazi?", "episodes": ["S07E06"] },
+  { "id": "bubble-boy", "question": "What happened when they went to visit the Bubble Boy?", "episodes": ["S04E07"] },
+  { "id": "tunisia", "question": "Why does Elaine end up being sent to Tunisia?", "episodes": ["S08E17"] },
+  { "id": "contest-winner", "question": "Who actually won the contest?", "episodes": ["S04E11", "S09E23"] },
+  { "id": "outing", "question": "Why does everyone think Jerry and George are gay?", "episodes": ["S04E17"] },
+  { "id": "shrinkage", "question": "What's the shrinkage thing about?", "episodes": ["S05E21"] },
+  { "id": "frogger", "question": "Why is George so obsessed with the Frogger machine?", "episodes": ["S09E18"] },
+  { "id": "betrayal", "question": "What's unusual about The Betrayal?", "episodes": ["S09E08"] },
+  { "id": "engagement", "question": "Why did George get engaged to Susan?", "episodes": ["S07E01"] }
+]
