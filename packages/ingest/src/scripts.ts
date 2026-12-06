@@ -2,7 +2,7 @@
 // seinology.com fan transcripts) into episodes / scenes / lines.
 import fs from "node:fs/promises";
 import { parse } from "csv-parse/sync";
-import { closePool, getPool, splitSpeakers } from "@sc/core";
+import { closePool, getPool, splitSpeakers } from "@tp/core";
 import { cachedDownload } from "./download.ts";
 
 const SOURCE = "https://raw.githubusercontent.com/4m4n5/the-seinfeld-chronicles/master";

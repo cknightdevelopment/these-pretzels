@@ -3,7 +3,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import wtf from "wtf_wikipedia";
-import { closePool, getPool } from "@sc/core";
+import { closePool, getPool } from "@tp/core";
 import { RAW_DIR, USER_AGENT } from "./download.ts";
 
 const API = "https://seinfeld.fandom.com/api.php";

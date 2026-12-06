@@ -3,7 +3,7 @@
 // full chat request. Usage: pnpm eval [--only 3] [--filter quote]
 import fs from "node:fs/promises";
 import path from "node:path";
-import { REPO_ROOT, closePool } from "@sc/core";
+import { REPO_ROOT, closePool } from "@tp/core";
 import { runChat } from "../chat.ts";
 
 interface Case {

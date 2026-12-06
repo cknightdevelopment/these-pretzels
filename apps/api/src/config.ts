@@ -1,4 +1,4 @@
-import { env, envNumber } from "@sc/core";
+import { env, envNumber } from "@tp/core";
 
 export const config = {
   port: envNumber("PORT", 8787),

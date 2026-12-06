@@ -1,4 +1,4 @@
-import { query } from "@sc/core";
+import { query } from "@tp/core";
 import { config, type Usage } from "./config.ts";
 
 const today = () => new Date().toISOString().slice(0, 10); // UTC day

@@ -110,9 +110,9 @@ export async function* runChat(history: ChatTurn[], signal?: AbortSignal): Async
 
 /** Friendly error text for the UI; details stay in the server log. */
 export function publicErrorMessage(err: unknown): string {
-  if (err instanceof Anthropic.RateLimitError) return "The bot is busy right now. Please try again in a minute.";
+  if (err instanceof Anthropic.RateLimitError) return "It's like waiting for a table at the Chinese restaurant in here. The bot is busy, so try again in a minute.";
   if (err instanceof Anthropic.AuthenticationError || err instanceof CredentialsError) return "The server's Claude credentials aren't set up.";
   if (err instanceof Anthropic.APIError && (err.status ?? 0) >= 500)
     return "Claude is having trouble right now. Please try again shortly.";
-  return "Something went wrong answering that. Please try again.";
+  return "Serenity now! Something went wrong answering that. Please try again.";
 }

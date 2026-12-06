@@ -25,7 +25,7 @@ export async function* streamChat(
   });
   if (!res.ok || !res.body) {
     let message = `Request failed (${res.status}).`;
-    if (res.status === 429) message = "Slow down there! Too many questions. Try again in a minute.";
+    if (res.status === 429) message = "Too many questions at once. Try again in a minute.";
     try {
       const body = (await res.json()) as { error?: string };
       if (body.error) message = body.error;

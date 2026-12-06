@@ -8,7 +8,7 @@ import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
-import { REPO_ROOT, closePool, query } from "@sc/core";
+import { REPO_ROOT, closePool, query } from "@tp/core";
 import { runChat } from "../chat.ts";
 import { config, estimateCost } from "../config.ts";
 

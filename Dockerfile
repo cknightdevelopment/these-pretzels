@@ -1,4 +1,4 @@
-# Single container: API + built web app. Build: docker build -t seinfeld-chat .
+# Single container: API + built web app. Build: docker build -t these-pretzels .
 FROM node:24-slim AS build
 WORKDIR /app
 RUN corepack enable
@@ -9,10 +9,10 @@ RUN pnpm install --frozen-lockfile
 # Turnstile site key is public and baked into the web bundle at build time.
 ARG VITE_TURNSTILE_SITE_KEY=""
 ENV VITE_TURNSTILE_SITE_KEY=$VITE_TURNSTILE_SITE_KEY
-RUN pnpm --filter @sc/web build && pnpm --filter @sc/api build
+RUN pnpm --filter @tp/web build && pnpm --filter @tp/api build
 # Download the embedding model into the image so startup doesn't fetch it.
 ENV APP_ROOT=/app
-RUN pnpm --filter @sc/ingest exec tsx -e "import('@sc/core').then((m) => m.warmUpEmbeddings())"
+RUN pnpm --filter @tp/ingest exec tsx -e "import('@tp/core').then((m) => m.warmUpEmbeddings())"
 
 FROM node:24-slim
 WORKDIR /app

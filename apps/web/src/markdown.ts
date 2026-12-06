@@ -3,6 +3,7 @@ interface MdNode {
   type: string;
   value?: string;
   children?: MdNode[];
+  data?: { hName?: string; hProperties?: Record<string, unknown> };
 }
 
 /**
@@ -37,4 +38,46 @@ function splitLines(paragraph: MdNode): MdNode[] {
     }
   }
   return lines.filter((l) => l.length > 0).map((children) => ({ type: "paragraph", children }));
+}
+
+const EPISODE_ID = /\(?\bS(\d{2})E(\d{2})\b\)?/g;
+
+/**
+ * remark plugin: render episode IDs like "(S05E02)" as small badges.
+ * Leaves links and code alone.
+ */
+export function remarkEpisodeBadges() {
+  return (tree: MdNode) => badges(tree);
+}
+
+function badges(node: MdNode): void {
+  if (!node.children || node.type === "link") return;
+  node.children = node.children.flatMap((child) => (child.type === "text" ? splitEpisodeIds(child.value ?? "") : [child]));
+  node.children.forEach(badges);
+}
+
+function splitEpisodeIds(text: string): MdNode[] {
+  const out: MdNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(EPISODE_ID)) {
+    // Only swallow parentheses that come as a pair.
+    const paired = m[0].startsWith("(") === m[0].endsWith(")");
+    const start = m.index + (paired ? 0 : m[0].startsWith("(") ? 1 : 0);
+    const end = m.index + m[0].length - (paired || !m[0].endsWith(")") ? 0 : 1);
+    if (start > last) out.push({ type: "text", value: text.slice(last, start) });
+    const season = Number(m[1]);
+    const episode = Number(m[2]);
+    out.push({
+      type: "text",
+      value: `S${m[1]}E${m[2]}`,
+      data: {
+        hName: "span",
+        hProperties: { className: ["ep"], title: episode === 0 ? "The pilot" : `Season ${season}, episode ${episode}` },
+      },
+    });
+    last = end;
+  }
+  if (last === 0) return [{ type: "text", value: text }];
+  if (last < text.length) out.push({ type: "text", value: text.slice(last) });
+  return out;
 }

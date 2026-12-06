@@ -1,9 +1,9 @@
 // Exercises every search function against the loaded data, no AI involved.
-// Usage: pnpm --filter @sc/ingest smoke
+// Usage: pnpm --filter @tp/ingest smoke
 import {
   characterStats, closePool, findQuote, getEpisode, listEpisodes, phraseCount,
   searchScenes, searchWiki, topSpeakers,
-} from "@sc/core";
+} from "@tp/core";
 
 const show = (label: string, value: unknown) =>
   console.log(`\n=== ${label}\n${JSON.stringify(value, null, 1).slice(0, 700)}`);

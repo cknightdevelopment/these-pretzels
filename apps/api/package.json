@@ -1,5 +1,5 @@
 {
-  "name": "@sc/api",
+  "name": "@tp/api",
   "private": true,
   "type": "module",
   "scripts": {
@@ -17,7 +17,7 @@
     "@fastify/rate-limit": "^11.3.0",
     "@fastify/static": "^11.0.0",
     "@huggingface/transformers": "^4.3.2",
-    "@sc/core": "workspace:*",
+    "@tp/core": "workspace:*",
     "dotenv": "^18.0.10",
     "fastify": "^5.12.8",
     "pg": "^8.23.1",

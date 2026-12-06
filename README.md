@@ -1,4 +1,4 @@
-# Ask About Nothing
+# These Pretzels
 
 A chatbot that answers questions about Seinfeld: episodes, quotes, characters, stats and trivia.
 
@@ -62,7 +62,7 @@ pnpm ask "Who said serenity now?"   # one question from the terminal, shows tool
 Other commands:
 
 ```bash
-pnpm --filter @sc/ingest smoke   # exercise every search function, no AI, no cost
+pnpm --filter @tp/ingest smoke   # exercise every search function, no AI, no cost
 pnpm ingest:wiki                 # reload just the wiki (cached in data/raw/wiki.json; delete to refetch)
 pnpm eval                        # run evals/questions.json against the model (costs money)
 pnpm eval --filter stats         # just one category

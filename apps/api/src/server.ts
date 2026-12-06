@@ -5,7 +5,7 @@ import cors from "@fastify/cors";
 import rateLimit from "@fastify/rate-limit";
 import fastifyStatic from "@fastify/static";
 import { z } from "zod/v4";
-import { closePool, query, warmUpEmbeddings } from "@sc/core";
+import { closePool, query, warmUpEmbeddings } from "@tp/core";
 import { config } from "./config.ts";
 import { publicErrorMessage, runChat, type ChatEvent } from "./chat.ts";
 import { overBudget, recordUsage, verifyTurnstile } from "./guards.ts";
@@ -37,7 +37,19 @@ app.get("/api/health", async () => {
 
 app.post(
   "/api/chat",
-  { config: { rateLimit: { max: config.rateLimitPerMinute, timeWindow: "1 minute" } } },
+  {
+    config: {
+      rateLimit: {
+        max: config.rateLimitPerMinute,
+        timeWindow: "1 minute",
+        // The default body says only "Too Many Requests"; the web app shows `error` as is.
+        errorResponseBuilder: () => ({
+          statusCode: 429,
+          error: "No soup for you! That's too many questions in a minute. Try again shortly.",
+        }),
+      },
+    },
+  },
   async (request, reply) => {
     const parsed = ChatBody.safeParse(request.body);
     if (!parsed.success) return reply.code(400).send({ error: "Invalid request." });

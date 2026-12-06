@@ -1,5 +1,5 @@
 {
-  "name": "@sc/ingest",
+  "name": "@tp/ingest",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,7 @@
     "smoke": "tsx src/smoke.ts"
   },
   "dependencies": {
-    "@sc/core": "workspace:*",
+    "@tp/core": "workspace:*",
     "csv-parse": "^7.0.3",
     "wtf_wikipedia": "^10.4.2"
   },

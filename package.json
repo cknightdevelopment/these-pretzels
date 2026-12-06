@@ -1,20 +1,20 @@
 {
-  "name": "seinfeld-chat",
+  "name": "these-pretzels",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@9.12.1",
   "scripts": {
     "db:up": "docker compose up -d db",
     "db:down": "docker compose down",
-    "db:migrate": "pnpm --filter @sc/ingest migrate",
-    "ingest": "pnpm --filter @sc/ingest ingest",
-    "ingest:scripts": "pnpm --filter @sc/ingest ingest:scripts",
-    "ingest:wiki": "pnpm --filter @sc/ingest ingest:wiki",
-    "dev": "pnpm --parallel --filter @sc/api --filter @sc/web dev",
+    "db:migrate": "pnpm --filter @tp/ingest migrate",
+    "ingest": "pnpm --filter @tp/ingest ingest",
+    "ingest:scripts": "pnpm --filter @tp/ingest ingest:scripts",
+    "ingest:wiki": "pnpm --filter @tp/ingest ingest:wiki",
+    "dev": "pnpm --parallel --filter @tp/api --filter @tp/web dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
-    "eval": "pnpm --filter @sc/api eval",
-    "ask": "pnpm --filter @sc/api ask",
-    "eval:story": "pnpm --filter @sc/api eval:story"
+    "eval": "pnpm --filter @tp/api eval",
+    "ask": "pnpm --filter @tp/api ask",
+    "eval:story": "pnpm --filter @tp/api eval:story"
   }
 }

@@ -1,5 +1,5 @@
 // Fills in missing embeddings for scenes and documents. Safe to re-run.
-import { closePool, embedDocuments, query, toVectorSql } from "@sc/core";
+import { closePool, embedDocuments, query, toVectorSql } from "@tp/core";
 
 const BATCH = 32;
 

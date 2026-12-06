@@ -1,5 +1,5 @@
 // Ask one question from the terminal: pnpm ask "Who said 'serenity now'?"
-import { closePool } from "@sc/core";
+import { closePool } from "@tp/core";
 import { runChat } from "../chat.ts";
 
 const question = process.argv.slice(2).join(" ").trim();

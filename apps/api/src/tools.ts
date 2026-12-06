@@ -9,7 +9,7 @@ import {
   searchScenes,
   searchWiki,
   topSpeakers,
-} from "@sc/core";
+} from "@tp/core";
 
 const MAX_RESULT_CHARS = 12_000;
 
