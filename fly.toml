@@ -1,0 +1,41 @@
+# Fly.io config. Secrets (DATABASE_URL, ANTHROPIC_API_KEY, TURNSTILE_SECRET_KEY)
+# are set with `fly secrets set`, never here.
+app = "these-pretzels"
+primary_region = "iad" # Ashburn, Virginia: next to Neon's US East region
+
+[build]
+  # Public Turnstile site key, baked into the web bundle. Empty disables the bot check.
+  [build.args]
+    VITE_TURNSTILE_SITE_KEY = ""
+
+[env]
+  CLAUDE_MODEL = "claude-opus-5-5"
+  CLAUDE_EFFORT = "high"
+  DAILY_BUDGET_USD = "5"
+  RATE_LIMIT_PER_MINUTE = "10"
+  CLIENT_IP_HEADER = "fly-client-ip"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  # One always-on machine: no cold start, and the in-memory rate limit stays accurate.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 50
+    hard_limit = 100
+
+  # Checks the static page, not /api/health, so Neon can still pause when idle.
+  [[http_service.checks]]
+    grace_period = "30s"
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

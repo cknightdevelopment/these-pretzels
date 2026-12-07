@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import Fastify from "fastify";
+import Fastify, { type FastifyRequest } from "fastify";
 import cors from "@fastify/cors";
 import rateLimit from "@fastify/rate-limit";
 import fastifyStatic from "@fastify/static";
@@ -15,7 +15,14 @@ const app = Fastify({ logger: true, trustProxy: config.trustProxy, bodyLimit: 64
 if (config.corsOrigins.length) {
   await app.register(cors, { origin: config.corsOrigins });
 }
-await app.register(rateLimit, { global: false });
+// Behind a proxy that sets a trusted client-IP header (Fly-Client-IP on Fly.io),
+// use it: the leftmost X-Forwarded-For entry can be forged by the client.
+function clientIp(request: FastifyRequest): string {
+  const header = config.clientIpHeader ? request.headers[config.clientIpHeader] : undefined;
+  return (typeof header === "string" && header) || request.ip;
+}
+
+await app.register(rateLimit, { global: false, keyGenerator: clientIp });
 
 const ChatBody = z.object({
   messages: z
@@ -60,7 +67,7 @@ app.post(
     if (last.content.length > config.maxUserChars) {
       return reply.code(400).send({ error: `Please keep questions under ${config.maxUserChars} characters.` });
     }
-    if (!(await verifyTurnstile(turnstileToken, request.ip))) {
+    if (!(await verifyTurnstile(turnstileToken, clientIp(request)))) {
       return reply.code(403).send({ error: "Bot check failed. Please refresh and try again." });
     }
     if (await overBudget()) {
@@ -86,6 +93,9 @@ app.post(
     });
     const send = (event: ChatEvent) => reply.raw.write(`data: ${JSON.stringify(event)}\n\n`);
 
+    // An SSE comment every 15s, so proxies don't close the stream during a long silent stretch.
+    const heartbeat = setInterval(() => reply.raw.write(": ping\n\n"), 15_000);
+
     const abort = new AbortController();
     reply.raw.on("close", () => abort.abort());
 
@@ -103,6 +113,7 @@ app.post(
         send({ type: "error", message: publicErrorMessage(err) });
       }
     } finally {
+      clearInterval(heartbeat);
       reply.raw.end();
     }
   },

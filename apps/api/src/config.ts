@@ -16,6 +16,8 @@ export const config = {
     .filter(Boolean),
   turnstileSecret: env("TURNSTILE_SECRET_KEY", ""),
   trustProxy: env("TRUST_PROXY", "false") === "true",
+  // Header holding the real client IP, set by the hosting proxy (e.g. "fly-client-ip").
+  clientIpHeader: env("CLIENT_IP_HEADER", "").toLowerCase(),
   // Serve the built web app from the API (single deploy). Path to apps/web/dist.
   webDist: env("WEB_DIST", ""),
   // Conversation limits
