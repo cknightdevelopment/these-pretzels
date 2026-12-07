@@ -7,5 +7,5 @@ export default defineConfig({
   outDir: "dist",
   clean: true,
   // Bundle the workspace package (shipped as TypeScript source); keep npm deps external.
-  noExternal: [/^@sc\//],
+  noExternal: [/^@tp\//],
 });

@@ -1,0 +1,41 @@
+name: Spend check
+
+# Once a day, just after the usage day (UTC) ends: post the last 7 days of
+# Claude spend to the run summary, and fail when the day before reached
+# ALERT_USD. GitHub emails you about failed scheduled runs.
+on:
+  schedule:
+    - cron: "15 0 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      ALERT_USD: "3"
+      # Read-only login that can see only the usage_daily table.
+      DATABASE_URL: ${{ secrets.USAGE_DATABASE_URL }}
+    steps:
+      - name: Summarize spend and alert on a costly day
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -At -F '|' -c "
+            select day, requests, round(cost_usd, 2) from usage_daily
+            where day >= current_date - 7 order by day desc" > usage.txt
+          {
+            echo "## Claude spend, last 7 days (UTC)"
+            echo
+            echo "| Day | Questions | Cost |"
+            echo "|---|---:|---:|"
+            awk -F'|' '{ printf "| %s | %s | $%s |\n", $1, $2, $3 }' usage.txt
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat usage.txt
+
+          yesterday=$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -At -c \
+            "select coalesce(sum(cost_usd), 0) from usage_daily where day = current_date - 1")
+          echo "Yesterday: \$$yesterday (alert at \$$ALERT_USD)"
+          if awk -v spent="$yesterday" -v limit="$ALERT_USD" 'BEGIN { exit !(spent + 0 >= limit + 0) }'; then
+            echo "::error::Yesterday's Claude spend was \$$yesterday, at or above the \$$ALERT_USD alert."
+            exit 1
+          fi

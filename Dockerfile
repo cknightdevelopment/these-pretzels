@@ -14,9 +14,22 @@ RUN pnpm --filter @tp/web build && pnpm --filter @tp/api build
 ENV APP_ROOT=/app
 RUN pnpm --filter @tp/ingest exec tsx -e "import('@tp/core').then((m) => m.warmUpEmbeddings())"
 
+# The API with production dependencies only (@tp/core is bundled into dist).
+RUN pnpm --filter @tp/api deploy --prod /out
+# Trim what the server never loads: ONNX Runtime binaries for other platforms,
+# the browser runtime (onnxruntime-web), and sharp's musl build (this image uses glibc).
+RUN cd /out/node_modules/.pnpm \
+ && arch=$(node -p process.arch) \
+ && ort=$(echo onnxruntime-node@*/node_modules/onnxruntime-node/bin/napi-v*) \
+ && rm -rf $ort/win32 $ort/darwin $(ls -d $ort/linux/* | grep -v "/$arch$") \
+ && rm -rf onnxruntime-web@* @img+sharp-*musl*
+
 FROM node:24-slim
 WORKDIR /app
 ENV NODE_ENV=production APP_ROOT=/app WEB_DIST=/app/apps/web/dist TRUST_PROXY=true PORT=8787
-COPY --from=build /app /app
+COPY --from=build /out /app/apps/api
+COPY --from=build /app/apps/web/dist /app/apps/web/dist
+COPY --from=build /app/data/cache/models /app/data/cache/models
+USER node
 EXPOSE 8787
 CMD ["node", "apps/api/dist/server.js"]
