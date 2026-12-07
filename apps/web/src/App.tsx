@@ -330,7 +330,8 @@ export function App() {
         <Turnstile
           ref={turnstile}
           siteKey={SITE_KEY}
-          options={{ size: "invisible" }}
+          // Managed widget: hidden unless Cloudflare needs the visitor to tick a box.
+          options={{ size: "flexible", appearance: "interaction-only" }}
           onSuccess={setToken}
           onExpire={() => setToken(undefined)}
         />

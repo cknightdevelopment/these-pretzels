@@ -6,7 +6,7 @@ primary_region = "iad" # Ashburn, Virginia: next to Neon's US East region
 [build]
   # Public Turnstile site key, baked into the web bundle. Empty disables the bot check.
   [build.args]
-    VITE_TURNSTILE_SITE_KEY = ""
+    VITE_TURNSTILE_SITE_KEY = "0x4AAAAAAGkjqOhyiOseDJ5e"
 
 [env]
   CLAUDE_MODEL = "claude-opus-5-5"
