@@ -12,6 +12,14 @@ import { overBudget, recordUsage, verifyTurnstile } from "./guards.ts";
 
 const app = Fastify({ logger: true, trustProxy: config.trustProxy, bodyLimit: 64 * 1024 });
 
+// One canonical address: www.example.com/path -> https://example.com/path.
+app.addHook("onRequest", async (request, reply) => {
+  const host = request.headers.host;
+  if (host?.startsWith("www.")) {
+    return reply.redirect(`https://${host.slice(4)}${request.url}`, 301);
+  }
+});
+
 if (config.corsOrigins.length) {
   await app.register(cors, { origin: config.corsOrigins });
 }
